@@ -18,4 +18,4 @@ npm run build:static
 # contents of mygames/gridlings/dist-static/, keep this README, commit, push
 ```
 
-Published 13 December 2026 (version 0.2.0; the version is shown at the bottom of the game's Grown-ups page).
+Published 13 December 2026 (version 0.2.1; the version is shown at the bottom of the game's Grown-ups page).
