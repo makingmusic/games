@@ -49,7 +49,8 @@ Best for: instant shareable link for testers.
   2. stamps each card with the date of the last commit that touched that
      folder (`docs/` and `test/` don't count);
   3. copies `index.html` plus those folders — and nothing else — into
-     `_site/`, which is what gets published.
+     `_site/`, which is what gets published. A game's `app/` folder is left
+     out (see "Games built from source" below).
 - A game is then live at `https://<user>.github.io/<repo>/<game>/`.
 - HTTPS and a `<user>.github.io` domain are included. Custom domains are
   supported via a `CNAME` file + DNS record.
@@ -63,6 +64,18 @@ game: remove its card. Actions in the workflow are pinned to commit SHAs;
 bump them deliberately.
 
 Deploy flow per release: merge to `main` → live in ~1 minute.
+
+### Games built from source
+
+Most games here are hand-written files that are served as they are. A game
+that needs a build step (Gridlings: TypeScript, React, Vite) keeps its
+source in `<game>/app/` and commits the built page (`index.html`, `assets/`)
+beside it in `<game>/`. The website never runs a build: `tools/build-site.sh`
+publishes the game folder without `app/`, and the card's date ignores
+commits that touch only `app/`. Rebuild with the game's own script
+(`npm run site` in `gridlings/app/`) and commit the source and the build
+together. Dependencies are pinned to exact versions and installed with
+`npm ci`.
 
 ## 2. Cloudflare Pages (free, permanent home)
 
@@ -160,6 +173,6 @@ offline) so mobile players can Add to Home Screen without store review.
 | Signal & Steel | `memory44/` | **not published** (work in progress; no card on the landing page). When ready: pass-and-play on GitHub Pages, Node host required for online rooms | not yet |
 | Barry's Prison Run | `barrysprisonrun/` | GitHub Pages: https://makingmusic.github.io/games/barrysprisonrun/ | not yet |
 | 100-Player Meme Maze | `100playermememaze/` | GitHub Pages: https://makingmusic.github.io/games/100playermememaze/ | not yet |
-| Gridlings | `gridlings/` (built page; source in the `mygames` repo) | GitHub Pages: https://makingmusic.github.io/games/gridlings/ | not yet |
+| Gridlings | `gridlings/` (built page, with its source in `gridlings/app/`) | GitHub Pages: https://makingmusic.github.io/games/gridlings/ | not yet |
 
 Update this table as each game ships somewhere.
