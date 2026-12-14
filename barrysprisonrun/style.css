@@ -25,7 +25,7 @@ html, body {
 
 #stage-chip {
   position: absolute;
-  top: calc(10px + env(safe-area-inset-top));
+  top: calc(82px + env(safe-area-inset-top));
   left: calc(14px + env(safe-area-inset-left));
   background: rgba(20, 28, 45, .72);
   color: #ffe9a8;

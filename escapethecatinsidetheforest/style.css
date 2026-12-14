@@ -17,7 +17,7 @@ button, a, .slot, .screen, .tbtn, .bigbtn, .abtn, .uibtn, .closeBtn {
 #hud { position: absolute; inset: 0; pointer-events: none; }
 #hud button, #hotbar { pointer-events: auto; }
 
-#topleft { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); }
+#topleft { position: absolute; top: calc(82px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); }
 #hearts .h { font-size: 26px; margin-right: 2px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 #hearts .full { color: #ff5f7e; }
 #hearts .half { color: #ff9db1; }

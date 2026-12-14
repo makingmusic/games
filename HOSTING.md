@@ -29,6 +29,12 @@ A game is ready to publish when:
   `http://localhost:8000/<game>/`.
 - [ ] All asset/script paths are relative (no absolute `/...` paths, no
   localhost URLs), so the game works under any domain or sub-path.
+- [ ] An **All games** control links same-tab to `../` and remains available
+  during play, including in an iPad web app with no browser Back button.
+  Static games include `../shared/site-home.css` and
+  `../shared/site-home.js`; source-built apps provide the same behaviour in
+  their app shell. The control and its exit actions are at least 56 × 56 CSS
+  px and respect the safe-area insets.
 - [ ] Mobile-ready (required for app stores, nice for web): touch controls,
   responsive viewport, no page scroll/zoom during play, audio unlocks on
   first touch.
@@ -48,9 +54,11 @@ Best for: instant shareable link for testers.
   1. reads the landing page and collects every card's `data-game` folder;
   2. stamps each card with the date of the last commit that touched that
      folder (`docs/` and `test/` don't count);
-  3. copies `index.html` plus those folders — and nothing else — into
-     `_site/`, which is what gets published. A game's `app/` folder is left
-     out (see "Games built from source" below).
+  3. copies `index.html`, the shared All games navigation assets and those
+     folders into `_site/`, which is what gets published. A game's `app/`
+     folder is left out (see "Games built from source" below). The build
+     refuses a static published game that omits the shared navigation;
+     source-built apps are checked in their own browser tests.
 - A game is then live at `https://<user>.github.io/<repo>/<game>/`.
 - HTTPS and a `<user>.github.io` domain are included. Custom domains are
   supported via a `CNAME` file + DNS record.

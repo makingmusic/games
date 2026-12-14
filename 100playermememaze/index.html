@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>100-Player Meme Maze</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/site-home.css">
+<script src="../shared/site-home.js" defer></script>
 <link rel="icon" href="data:,">
 <style>
   html,body{margin:0;padding:0;height:100%;background:#0b0d14;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
@@ -19,7 +21,7 @@
   #win{display:none;background:radial-gradient(circle at 50% 40%,rgba(255,214,90,.35),rgba(10,20,40,.88))}
   #win h1{color:#ffd23f;font-size:clamp(40px,9vw,96px);margin:0;text-shadow:0 6px 0 rgba(120,60,0,.6)}
   #win p{color:#fff;font-size:clamp(18px,3vw,30px);margin:8px 0 26px}
-  #hud{position:fixed;top:0;left:0;right:0;z-index:10;pointer-events:none;padding:14px 18px}
+  #hud{position:fixed;top:0;left:0;right:0;z-index:10;pointer-events:none;padding:calc(82px + env(safe-area-inset-top)) 18px 14px}
   #plankChip{display:inline-flex;align-items:center;gap:10px;background:rgba(20,26,40,.72);border-radius:40px;padding:10px 22px;color:#ffd9a0;font-size:28px;font-weight:bold;border:3px solid rgba(255,210,120,.5)}
   #hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(30px);z-index:10;background:rgba(20,26,40,.82);color:#fff;padding:12px 28px;border-radius:30px;font-size:clamp(17px,2.6vw,24px);opacity:0;transition:all .4s;max-width:86vw;text-align:center;pointer-events:none}
   #hint.show{opacity:1;transform:translateX(-50%) translateY(0)}

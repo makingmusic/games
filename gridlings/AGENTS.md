@@ -25,6 +25,11 @@ coding agent working on it. The goal and the decisions behind it are in
   only hold).
 - Colour is never the only signal. `prefers-reduced-motion` must leave a
   still, complete picture.
+- The **All games** control stays available on every screen, including
+  active rounds and lessons, so the game can be left from an iPad web app
+  without browser navigation. It links same-tab to `../`; active rounds ask
+  before leaving. Keep its hit area at least 56 × 56 CSS px and keep it clear
+  of the safe area and the game's own controls.
 
 ## The maths must be right
 

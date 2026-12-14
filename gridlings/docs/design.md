@@ -175,6 +175,10 @@ with the lowest recent first-try rate.
   scrolling from 360 px wide.
 - Tap only: no dragging, no double tap, no long press (except the
   grown-ups door).
+- **All games** is always available and links same-tab to `../`, including
+  from active rounds and lessons. Active rounds offer **Keep playing** and
+  **All games** before leaving. The control uses at least 56 × 56 CSS px,
+  respects safe-area insets and does not cover the game's own navigation.
 
 ## Sound and accessibility
 
@@ -257,6 +261,24 @@ reward, Den and trail looked at in a browser at 390 × 844; every stage and
 Feeding time replayed to its reward with wrong tries (16 rounds, no console
 errors); sizes re-measured at the four screen sizes (32 screens, no button
 under 56 px, no sideways scroll, Check always in view).
+
+## Version 0.2.3: All games navigation (14 December 2026)
+
+- **All games** is a direct same-tab link to `../`, available on every
+  Gridlings screen. It does not depend on browser history, so it works in an
+  iPad web app with no browser Back button.
+- During a round, the link opens a dialog with **Keep playing** and **All
+  games**. Completed progress remains in the existing save. Other screens
+  navigate directly.
+- The static games share `shared/site-home.css` and `shared/site-home.js`.
+  Their build refuses a published game without the shared control. Gridlings
+  uses its React `SiteHome` component and bundles the same visual contract.
+- The control respects safe-area insets and is at least 56 × 56 CSS px.
+  Existing HUD elements move clear of it; Gridlings reserves header space in
+  portrait and landscape.
+- Checked with all 153 app tests, the other games' headless suites, the site
+  build, and Chromium navigation through every published game at phone and
+  iPad sizes. A physical iPad was not available for this check.
 
 ## Decisions
 

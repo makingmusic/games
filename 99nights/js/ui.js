@@ -160,26 +160,26 @@ const UI = (() => {
 
   function drawHUD(ctx, vw, vh) {
     for (let i = 0; i < G.player.maxHp; i++) {
-      drawHeart(ctx, 36 + i * 36, 34, 13, Utils.clamp(G.player.hp - i, 0, 1));
+      drawHeart(ctx, 36 + i * 36, 104, 13, Utils.clamp(G.player.hp - i, 0, 1));
     }
     const lowH = G.player.hunger < 25;
     ctx.globalAlpha = lowH ? 0.6 + Math.sin(G.t * 6) * 0.4 : 1;
     Utils.font(ctx, 22);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('🍗', 38, 72);
+    ctx.fillText('🍗', 38, 142);
     ctx.fillStyle = 'rgba(14,17,25,0.8)';
     ctx.beginPath();
-    ctx.roundRect(58, 62, 210, 20, 10);
+    ctx.roundRect(58, 132, 210, 20, 10);
     ctx.fill();
     ctx.fillStyle = '#ff9800';
     ctx.beginPath();
-    ctx.roundRect(60, 64, Math.max(2, 206 * (G.player.hunger / 100)), 16, 8);
+    ctx.roundRect(60, 134, Math.max(2, 206 * (G.player.hunger / 100)), 16, 8);
     ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.25)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(58, 62, 210, 20, 10);
+    ctx.roundRect(58, 132, 210, 20, 10);
     ctx.stroke();
     ctx.globalAlpha = 1;
 

@@ -2,7 +2,8 @@
  * Gridlings: the whole app. A child with no Gridling yet gets the intro
  * (pick an egg, hatch it, hear the point of the game). After that, four
  * screens chosen by the address's hash, so the browser's Back button works:
- * #/ (trail), #/play/<stage>, #/den, #/grownups.
+ * #/ (trail), #/play/<stage>, #/den, #/grownups. SiteHome also provides a
+ * direct All games link when browser navigation is unavailable.
  */
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { PRACTICE_ID, stageById } from '../shared/curriculum';

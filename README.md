@@ -4,6 +4,7 @@ A workspace for small games. Each game lives in its own subfolder.
 
 ```
 games/
+  shared/     # All games navigation, published beside every game
   <game-name>/
     docs/       # specs and coding-agent prompts
     app/        # only for a game built from source: the source (never published)
@@ -32,8 +33,10 @@ it lists every published game with the date it was last published.
 - Gridlings: https://makingmusic.github.io/games/gridlings/
 
 Only games with a card on the landing page (`index.html`) are put on the
-site; everything else in the repo stays unpublished. See
-[HOSTING.md](HOSTING.md) for how to publish a new game.
+site; everything else in the repo stays unpublished. Every published game
+has an **All games** button that works without browser navigation, including
+in an iPad web app. See [HOSTING.md](HOSTING.md) for the navigation contract
+and how to publish a new game.
 
 ## Publishing
 
