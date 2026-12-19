@@ -1,7 +1,7 @@
 {
   "name": "gridlings",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -24,7 +24,7 @@
     "@vitejs/plugin-react": "6.1.1",
     "oxlint": "1.82.0",
     "typescript": "6.0.3",
-    "vite": "8.2.4",
+    "vite": "8.4.4",
     "vitest": "4.1.12"
   }
 }

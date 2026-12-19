@@ -8,7 +8,7 @@ their answers make. No clock, no ads, no trackers, no sign-in.
 
 **Play:** <https://makingmusic.github.io/games/gridlings/>
 
-**Status, 14 December 2026:** version 0.2.3 (shown at the bottom of the
+**Status, 20 December 2026:** version 0.2.4 (shown at the bottom of the
 game's Grown-ups page). [Design](docs/design.md) ·
 [Rules for working on it](AGENTS.md)
 
