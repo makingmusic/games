@@ -73,6 +73,39 @@ bump them deliberately.
 
 Deploy flow per release: merge to `main` → live in ~1 minute.
 
+### Check the live site from Codex Cloud
+
+Start a fresh **Games** task with Git limited to this repository. The only
+extra host needed for this check is `makingmusic.github.io`. Keep general
+internet access off. The site is public and needs no API key. These games
+have no shared player database to query.
+
+> Which games are live on our GitHub Pages site right now? Fetch the landing
+> page and every linked game from this cloud computer. Report titles, dates,
+> HTTP status and any differences from remote main. Check shared navigation
+> and Gridlings assets too. Include the revision and UTC time. Read only.
+
+1. Resolve `git ls-remote origin refs/heads/main` and compare with the
+   [Pages run](https://github.com/makingmusic/games/actions/workflows/publish.yml)
+   for the intended commit. Use a clean checkout with full history.
+2. Run `bash tools/build-site.sh` in a disposable checkout. It refreshes
+   `index.html` and replaces `_site/`. Compare the bytes served at the
+   [live site](https://makingmusic.github.io/games/) with that output.
+   Follow every card, the shared CSS and JS, and the favicon and hashed
+   assets referenced by Gridlings. Derive the paths from the current build.
+3. Check for HTTP 200 and matching content. Record redirects, missing
+   files and mismatches. Check that remote main stayed at the same commit.
+   A matching response alone cannot identify a documentation-only release.
+   Verify the successful workflow run and its commit separately.
+4. If the proxy returns 403, check the saved Games environment's additional
+   domains for the exact host above. After any approved repair, save, reload
+   and repeat in a new chat. A one-time exception applies only to that task.
+
+Every push to `main` runs the public deployment, including documentation
+changes. Use a review branch until release approval. After deployment,
+repeat the checks and play through the changed games. For a bad release,
+revert the change through the same reviewed workflow and verify again.
+
 ### Games built from source
 
 Most games here are hand-written files that are served as they are. A game
